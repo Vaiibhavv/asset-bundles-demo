@@ -1,0 +1,15 @@
+resources:
+  pipelines:
+    pipeline_main_pipeline:
+      name: main_pipeline
+      libraries:
+        - glob:
+            include: ../../src/d_pipelines/demo_pipe/etl_pipeline/transformations/**
+      schema: default
+      continuous: false
+      development: false
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog_name}
+      serverless: true
+      root_path: ../../src/d_pipelines/demo_pipe/etl_pipeline
